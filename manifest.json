@@ -1,0 +1,19 @@
+{
+  "name": "Levenslijn — Jouw Verhaal in Lichtpunten",
+  "short_name": "Levenslijn",
+  "description": "Bewaar en herbeleef jouw mooiste mijlpalen met foto's en de muziek van toen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
