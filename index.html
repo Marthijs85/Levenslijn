@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Levenslijn — Jouw Verhaal in Lichtpunten</title>
+    <meta name="description" content="Bewaar en herbeleef jouw mooiste mijlpalen met foto's en de muziek van toen.">
+    <meta name="theme-color" content="#090D16">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Levenslijn">
+    <link id="dynamic-app-icon" rel="icon" type="image/png" href="./icon.png">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="./icon.png">
+    <link id="dynamic-manifest" rel="manifest" href="./manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #090D16;
+            --bg-gradient: radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.14), transparent 42%), radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.14), transparent 48%), linear-gradient(180deg, #090D16 0%, #0F172A 100%);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --card-bg: rgba(15, 23, 42, 0.72);
+            --card-border: rgba(255, 255, 255, 0.14);
+            --header-bg: rgba(9, 13, 22, 0.82);
+            --accent: #F59E0B;
+            --accent-secondary: #38BDF8;
+            --accent-text: #090D16;
+            --font-display: 'Playfair Display', Georgia, serif;
+        }
+
+        [data-theme="zomers"] {
+            --bg-main: #1C1410;
+            --bg-gradient: radial-gradient(circle at 20% 10%, rgba(251, 146, 60, 0.24), transparent 45%), radial-gradient(circle at 85% 30%, rgba(244, 63, 94, 0.18), transparent 48%), linear-gradient(180deg, #1E130E 0%, #2B1A12 100%);
+            --text-primary: #FFFBEB;
+            --text-secondary: #FDBA74;
+            --card-bg: rgba(45, 25, 16, 0.76);
+            --card-border: rgba(251, 146, 60, 0.26);
+            --header-bg: rgba(28, 18, 13, 0.85);
+            --accent: #FB923C;
+            --accent-secondary: #F43F5E;
+            --accent-text: #1C1410;
+            --font-display: 'Playfair Display', Georgia, serif;
+        }
+
+        [data-theme="vrolijk"] {
+            --bg-main: #141026;
+            --bg-gradient: radial-gradient(circle at 15% 12%, rgba(236, 72, 153, 0.22), transparent 42%), radial-gradient(circle at 85% 22%, rgba(45, 212, 191, 0.22), transparent 46%), linear-gradient(180deg, #130F26 0%, #1E173B 100%);
+            --text-primary: #F8FAFC;
+            --text-secondary: #C4B5FD;
+            --card-bg: rgba(32, 24, 62, 0.76);
+            --card-border: rgba(196, 181, 253, 0.24);
+            --header-bg: rgba(19, 15, 38, 0.86);
+            --accent: #2DD4BF;
+            --accent-secondary: #F472B6;
+            --accent-text: #0F172A;
+            --font-display: 'Inter', sans-serif;
+        }
+
+        [data-theme="zakelijk"] {
+            --bg-main: #0B0F17;
+            --bg-gradient: radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.12), transparent 50%), linear-gradient(180deg, #090C12 0%, #111827 100%);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --card-bg: rgba(17, 24, 39, 0.82);
+            --card-border: rgba(148, 163, 184, 0.22);
+            --header-bg: rgba(9, 12, 18, 0.88);
+            --accent: #E2E8F0;
+            --accent-secondary: #60A5FA;
+            --accent-text: #090C12;
+            --font-display: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        .theme-shell {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            width: 100%;
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            transition: background 0.5s ease, color 0.4s ease;
+        }
+
+        .display-font {
+            font-family: var(--font-display);
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .shiny-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+            color: var(--accent-text);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .shiny-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: rotate(25deg);
+            animation: sheenSweep 4.5s infinite;
+        }
+
+        @keyframes sheenSweep {
+            0%, 65% { left: -75%; }
+            100% { left: 145%; }
+        }
+
+        .timeline-beam {
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-secondary) 55%, rgba(148, 163, 184, 0.25) 100%);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes newCardHighlight {
+            0% {
+                box-shadow: 0 0 0 2px #FBBF24, 0 0 28px 6px rgba(251, 191, 36, 0.72), inset 0 0 18px rgba(251, 191, 36, 0.28);
+                border-color: #FDE68A;
+            }
+            50% {
+                box-shadow: 0 0 0 3px #F59E0B, 0 0 38px 10px rgba(245, 158, 11, 0.85), inset 0 0 24px rgba(251, 191, 36, 0.35);
+                border-color: #FFFFFF;
+            }
+            100% {
+                box-shadow: 0 0 0 2px #FBBF24, 0 0 28px 6px rgba(251, 191, 36, 0.72), inset 0 0 18px rgba(251, 191, 36, 0.28);
+                border-color: #FDE68A;
+            }
+        }
+
+        .newly-added-glow {
+            animation: newCardHighlight 1s ease-in-out 3;
+            border-color: #FDE68A !important;
+        }
+
+        @keyframes zoomMorphIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(14px);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .zoom-morph-active {
+            animation: zoomMorphIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.16); }
+        }
+
+        /* Luxe App Splashscreen */
+        #app-splashscreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at 50% 35%, #1E293B 0%, #090D16 70%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #app-splashscreen.splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        @keyframes splashOrbFloat {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 36px rgba(245, 158, 11, 0.55), 0 0 80px rgba(245, 158, 11, 0.25); }
+            50% { transform: scale(1.08); box-shadow: 0 0 48px rgba(245, 158, 11, 0.75), 0 0 110px rgba(245, 158, 11, 0.35); }
+        }
+        .splash-orb {
+            animation: splashOrbFloat 2.2s ease-in-out infinite;
+        }
+        @keyframes splashBarFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .splash-progress-fill {
+            animation: splashBarFill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Ingebouwd Android / App Splashscreen -->
+    <div id="app-splashscreen" aria-hidden="true">
+        <div class="relative flex flex-col items-center px-6 text-center">
+            <div class="splash-orb w-28 h-28 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 flex items-center justify-center mb-6 border border-amber-300/35 shadow-2xl">
+                <svg class="w-20 h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="capAura" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45"/>
+                            <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.16"/>
+                            <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="glassShell" x1="25" y1="25" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+                            <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.14"/>
+                            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.28"/>
+                        </linearGradient>
+                        <linearGradient id="rimGrad" x1="24" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="50%" stop-color="#38BDF8"/>
+                            <stop offset="100%" stop-color="#FB7185"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="54" fill="url(#capAura)"/>
+                    <g transform="rotate(-35 60 60)">
+                        <rect x="20" y="37" width="80" height="46" rx="23" fill="url(#glassShell)" stroke="url(#rimGrad)" stroke-width="3"/>
+                        <rect x="26" y="43" width="68" height="34" rx="17" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+                        <circle cx="42" cy="60" r="5.5" fill="#38BDF8"/>
+                        <circle cx="60" cy="56" r="7.5" fill="#FBBF24"/>
+                        <circle cx="60" cy="56" r="11" stroke="#FDE68A" stroke-opacity="0.45" stroke-width="1.5"/>
+                        <circle cx="77" cy="63" r="5" fill="#FB7185"/>
+                        <path d="M34 44.5H76" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M40 73.5H68" stroke="#FDE68A" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="94" cy="31" r="4.5" fill="#FEF08A"/>
+                    <path d="M94 21V41M84 31H104" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="27" cy="87" r="2.8" fill="#7DD3FC" fill-opacity="0.85"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-white" style="font-family: 'Playfair Display', Georgia, serif;">Levenslijn</h1>
+            <p class="text-xs text-slate-300/80 mt-1.5 tracking-wide">Jouw herinneringen & soundtrack in lichtpunten</p>
+            <div class="w-40 h-1 rounded-full bg-white/10 overflow-hidden mt-7">
+                <div class="splash-progress-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-shell" data-theme="nachtelijk" class="theme-shell relative flex flex-col max-w-lg mx-auto shadow-2xl border-x border-white/10">
+
+        <!-- Zwevende sfeer-lichtbollen -->
+        <div class="pointer-events-none fixed inset-0 overflow-hidden max-w-lg mx-auto z-0">
+            <div class="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl"></div>
+            <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl"></div>
+        </div>
+
+        <!-- Sticky Topbar -->
+        <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-white/10 px-4 pt-3.5 pb-3" style="background: var(--header-bg);">
+            <div class="flex items-center justify-between gap-2">
+                <button onclick="openProfileSwitcherModal()" class="flex items-center gap-2.5 text-left group min-w-0 p-1 -ml-1 rounded-2xl hover:bg-white/5 transition">
+                    <div class="relative shrink-0">
+                        <img id="header-avatar" src="https://placehold.co/96x96/1E293B/F8FAFC?text=IK" alt="Profielfoto" class="w-10 h-10 rounded-full object-cover border-2 border-amber-400/70 shadow-md">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-slate-950"></span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span id="header-profile-name" class="font-bold text-sm truncate">Mijn Levenslijn</span>
+                            <svg class="w-3.5 h-3.5 opacity-60 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                        <p id="header-subtitle" class="text-[11px] opacity-65 truncate">Jarenoverzicht</p>
+                    </div>
+                </button>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center bg-white/5 border border-white/10 rounded-xl p-0.5">
+                        <button id="zoom-btn-years" onclick="setZoomLevel('years')" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition">Jaren</button>
+                        <button id="zoom-btn-months" onclick="setZoomLevel('months')" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition">Maanden</button>
+                        <button id="zoom-btn-weeks" onclick="setZoomLevel('weeks')" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition">Weken</button>
+                    </div>
+                    <button onclick="openBackupModal()" title="Back-up & Overzetten naar andere mobiel" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="category-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-0.5"></div>
+        </header>
+
+        <!-- Hoofdtijdlijn -->
+        <main id="timeline-viewport" class="relative z-10 flex-1 px-4 pt-5 pb-28">
+            <div id="timeline-container" class="space-y-4"></div>
+        </main>
+
+        <!-- Zwevende Actieknoppen onderaan -->
+        <div class="fixed bottom-5 left-0 right-0 z-30 w-full max-w-lg mx-auto px-4 flex items-center justify-between pointer-events-none" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+            <div class="pointer-events-auto flex items-center gap-1 glass-card rounded-2xl p-1">
+                <button onclick="stepZoom(-1)" title="Uitzoomen" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/10 font-bold text-base transition">−</button>
+                <span id="zoom-indicator-pill" class="px-2 text-[11px] font-semibold opacity-80">Jaren</span>
+                <button onclick="stepZoom(1)" title="Inzoomen" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/10 font-bold text-base transition">+</button>
+            </div>
+
+            <button onclick="openAddModal()" class="pointer-events-auto shiny-btn px-5 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 shadow-xl active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                <span>Nieuw moment</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 1: ONBOARDING -->
+    <div id="onboarding-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xl overflow-y-auto p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 relative border border-white/15 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-1.5">
+                    <span id="ob-dot-1" class="h-1.5 w-8 rounded-full bg-amber-400 transition-all"></span>
+                    <span id="ob-dot-2" class="h-1.5 w-4 rounded-full bg-white/20 transition-all"></span>
+                    <span id="ob-dot-3" class="h-1.5 w-4 rounded-full bg-white/20 transition-all"></span>
+                </div>
+                <button id="ob-close-btn" onclick="closeOnboardingModal()" class="hidden text-xs opacity-70 hover:opacity-100 px-2.5 py-1 rounded-lg bg-white/5">Sluiten</button>
+            </div>
+
+            <div id="ob-step-1" class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl">✨</div>
+                <h2 class="display-font text-2xl font-bold leading-tight">Welkom bij jouw Levenslijn</h2>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    Verzamel jouw mooiste mijlpalen, foto’s én de muziek van toen op één interactieve tijdlijn. Zoom uit over je hele leven of zoom in tot op de week.
+                </p>
+                <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/25 p-3.5 space-y-1.5">
+                    <div class="flex items-center gap-2 text-emerald-300 font-semibold text-xs">
+                        <span>🔒</span>
+                        <span>100% privé & alleen op jouw eigen toestel</span>
+                    </div>
+                    <p class="text-xs text-slate-200/85 leading-relaxed">
+                        Jouw foto’s, profielen en herinneringen worden <strong>niet in de cloud of op externe servers</strong> opgeslagen, maar blijven uitsluitend lokaal op dit apparaat staan.
+                    </p>
+                </div>
+                <button onclick="goToOnboardingStep(2)" class="shiny-btn w-full py-3.5 rounded-2xl font-bold text-sm mt-2">Aan de slag →</button>
+            </div>
+
+            <div id="ob-step-2" class="hidden space-y-4">
+                <h2 class="display-font text-2xl font-bold">Wie ben jij?</h2>
+                <p class="text-xs opacity-75">Personaliseer je profiel. Vul je volledige geboortedatum in als je wilt dat jouw geboorte direct als eerste lichtpunt op de tijdlijn staat.</p>
+                <div class="flex items-center gap-4">
+                    <img id="ob-avatar-preview" src="https://placehold.co/120x120/1E293B/F8FAFC?text=IK" alt="Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400">
+                    <div>
+                        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold border border-white/15 transition">
+                            <span>📷 Kies profielfoto</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleOnboardingAvatarUpload(event)">
+                        </label>
+                        <p class="text-[11px] opacity-60 mt-1">Optioneel — blijft lokaal op je toestel</p>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5 opacity-85">Jouw naam *</label>
+                    <input id="ob-name-input" type="text" placeholder="Bijv. Sophie of Thomas" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5 opacity-85">Volledige geboortedatum (dag-maand-jaar)</label>
+                    <input id="ob-birthdate-input" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-amber-400">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button onclick="goToOnboardingStep(1)" class="w-1/3 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-xs font-semibold">← Terug</button>
+                    <button onclick="goToOnboardingStep(3)" class="shiny-btn w-2/3 py-3 rounded-2xl font-bold text-sm">Volgende →</button>
+                </div>
+            </div>
+
+            <div id="ob-step-3" class="hidden space-y-4">
+                <h2 class="display-font text-2xl font-bold">Kies jouw sfeer</h2>
+                <p class="text-xs opacity-75">Welke stijl past het beste bij jouw karakter? Je kunt dit later altijd wijzigen.</p>
+                <div id="theme-preset-grid" class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="selectOnboardingTheme('nachtelijk')" data-preset="nachtelijk" class="theme-preset-card text-left p-3 rounded-2xl border border-amber-400 bg-slate-900/90 transition">
+                        <div class="text-lg mb-1">🌌</div>
+                        <div class="font-bold text-xs text-white">Nachtelijk & Dromerig</div>
+                        <div class="text-[10px] text-slate-300 mt-0.5">Diepblauw & warme gouden gloed</div>
+                    </button>
+                    <button type="button" onclick="selectOnboardingTheme('zomers')" data-preset="zomers" class="theme-preset-card text-left p-3 rounded-2xl border border-white/15 bg-orange-950/70 transition">
+                        <div class="text-lg mb-1">☀️</div>
+                        <div class="font-bold text-xs text-amber-50">Zomers & Warm</div>
+                        <div class="text-[10px] text-orange-200 mt-0.5">Zonsondergang, koraal & goud</div>
+                    </button>
+                    <button type="button" onclick="selectOnboardingTheme('vrolijk')" data-preset="vrolijk" class="theme-preset-card text-left p-3 rounded-2xl border border-white/15 bg-indigo-950/80 transition">
+                        <div class="text-lg mb-1">🎨</div>
+                        <div class="font-bold text-xs text-white">Vrolijk & Kleurrijk</div>
+                        <div class="text-[10px] text-purple-200 mt-0.5">Levendig turquoise & magenta</div>
+                    </button>
+                    <button type="button" onclick="selectOnboardingTheme('zakelijk')" data-preset="zakelijk" class="theme-preset-card text-left p-3 rounded-2xl border border-white/15 bg-gray-900/90 transition">
+                        <div class="text-lg mb-1">🏛️</div>
+                        <div class="font-bold text-xs text-slate-100">Strak & Zakelijk</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Minimalistisch antraciet & zilver</div>
+                    </button>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button onclick="goToOnboardingStep(2)" class="w-1/3 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-xs font-semibold">← Terug</button>
+                    <button onclick="finishOnboarding()" class="shiny-btn w-2/3 py-3 rounded-2xl font-bold text-sm">Start mijn Levenslijn ✨</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PROFIELEN -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xl overflow-y-auto p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="display-font text-xl font-bold">Profielen & Stijl</h3>
+                <button onclick="closeProfileSwitcherModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs">✕</button>
+            </div>
+            <div id="profile-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            <div class="pt-2 border-t border-white/10 flex flex-col gap-2">
+                <button onclick="editCurrentProfile()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold transition">✏️ Huidig profiel & stijl bewerken</button>
+                <button onclick="startNewProfileFlow()" class="shiny-btn w-full py-3 rounded-xl text-xs font-bold">+ Nieuw profiel toevoegen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: MEMORY CAPSULE -->
+    <div id="capsule-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xl overflow-y-auto p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-white/15 my-auto">
+            <div class="px-5 pt-4 pb-3 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span id="cap-emotion-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300">✨ Blij</span>
+                    <span id="cap-category-badge" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10">Mijlpaal</span>
+                </div>
+                <button onclick="closeCapsuleModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+            </div>
+
+            <div class="relative bg-slate-950/80">
+                <div id="cap-photo-stage" class="relative h-64 w-full flex items-center justify-center overflow-hidden">
+                    <img id="cap-active-photo" src="" alt="Herinneringsfoto" class="w-full h-full object-cover transition duration-300">
+                    <div id="cap-no-photo-state" class="hidden text-center px-6">
+                        <div class="text-3xl mb-2">📸</div>
+                        <p class="text-xs opacity-75">Nog geen foto toegevoegd aan dit moment.</p>
+                    </div>
+                    <button id="cap-prev-photo" onclick="cycleCapsulePhoto(-1)" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center text-sm">‹</button>
+                    <button id="cap-next-photo" onclick="cycleCapsulePhoto(1)" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center text-sm">›</button>
+                    <button id="cap-delete-photo-btn" onclick="deleteCurrentCapsulePhoto()" class="hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-[11px] font-semibold shadow">🗑️ Verwijder</button>
+                    <span id="cap-photo-counter" class="hidden absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/65 text-[11px] font-semibold">1 / 1</span>
+                    <label class="cursor-pointer absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-[11px] shadow-lg hover:brightness-105 transition">
+                        <span>+ Foto toevoegen</span>
+                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleCapsulePhotoUpload(event)">
+                    </label>
+                </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div>
+                    <div id="cap-date-text" class="text-xs font-semibold text-amber-400 uppercase tracking-wider">14 mei 2018</div>
+                    <h3 id="cap-title-text" class="display-font text-2xl font-bold mt-0.5">Titel van het moment</h3>
+                    <p id="cap-story-text" class="text-sm opacity-85 mt-2 leading-relaxed">Verhaal...</p>
+                </div>
+
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                            <span>🎵</span>
+                            <span id="cap-song-chart-label">Soundtrack van toen</span>
+                        </span>
+                        <button onclick="toggleSongEditor()" class="text-[11px] underline opacity-75 hover:opacity-100">Wijzig liedje</button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <img id="cap-song-cover" src="https://placehold.co/96x96/0F172A/10B981?text=♪" alt="Albumhoes" class="w-12 h-12 rounded-xl object-cover bg-slate-900 shrink-0 border border-white/10">
+                        <div class="min-w-0 flex-1">
+                            <div id="cap-song-title" class="font-bold text-sm truncate">Nummer</div>
+                            <div id="cap-song-artist" class="text-xs opacity-75 truncate">Artiest</div>
+                            <div id="cap-song-status" class="text-[10px] text-emerald-300/80 mt-0.5 truncate">Klaar om af te spelen</div>
+                        </div>
+                        <button id="cap-audio-play-btn" onclick="toggleCapsuleAudio()" class="w-10 h-10 rounded-full bg-emerald-500 text-slate-950 font-bold flex items-center justify-center shrink-0 shadow-md hover:scale-105 transition">▶</button>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <a id="cap-spotify-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 hover:underline">
+                            <span>Open volledig nummer in Spotify ↗</span>
+                        </a>
+                        <span id="cap-emotion-music-tag" class="text-[10px] opacity-65"></span>
+                    </div>
+                    <div id="cap-song-editor" class="hidden pt-2 border-t border-white/10 space-y-2">
+                        <div class="flex gap-1.5">
+                            <input id="cap-song-search-input" type="text" placeholder="Zoek titel/artiest of plak Spotify-link..." class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs focus:outline-none focus:border-emerald-400">
+                            <button onclick="searchAndSetCustomSong()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Zoek</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-1">
+                    <button onclick="deleteCurrentMilestone()" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">🗑️ Mijlpaal verwijderen</button>
+                    <button onclick="closeCapsuleModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold">Sluiten</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: WERELDGEBEURTENISSEN -->
+    <div id="world-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xl overflow-y-auto p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4 border border-sky-400/30">
+            <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">🌍 Tijdbeeld & Wereldnieuws</span>
+                <button onclick="closeWorldModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+            </div>
+            <div>
+                <h3 id="world-modal-title" class="display-font text-2xl font-bold">In de wereld in 2020</h3>
+                <p class="text-xs opacity-70 mt-0.5">Belangrijkste gebeurtenissen, sport, cultuur & muziek van dat jaar</p>
+            </div>
+            <div id="world-modal-events" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+            <button onclick="closeWorldModal()" class="w-full py-3 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 font-bold text-xs border border-sky-400/30">Terug naar mijn tijdlijn</button>
+        </div>
+    </div>
+
+    <!-- MODAL 5: NIEUW LICHTPUNT -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xl overflow-y-auto p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4 my-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="display-font text-xl font-bold">Nieuw lichtpunt toevoegen</h3>
+                <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+            </div>
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 opacity-80">Datum *</label>
+                        <input id="add-date" type="date" onchange="updateSongSuggestionsForForm()" class="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 opacity-80">Categorie</label>
+                        <select id="add-category" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-xs focus:outline-none focus:border-amber-400"></select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 opacity-80">Titel van het moment *</label>
+                    <input id="add-title" type="text" placeholder="Bijv. Eerste stapjes, Diploma gehaald, Vakantie Italië" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5 opacity-80">Welk gevoel hoort bij dit moment?</label>
+                    <div id="add-emotion-grid" class="grid grid-cols-3 gap-1.5"></div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-xs font-semibold opacity-80">Foto('s) toevoegen</label>
+                        <span id="add-photo-count" class="text-[11px] text-amber-300">0 foto's gekozen</span>
+                    </div>
+                    <label class="cursor-pointer flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-dashed border-white/25 text-xs font-semibold transition">
+                        <span>📷 Kies foto('s) vanaf je toestel</span>
+                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleNewMilestonePhotos(event)">
+                    </label>
+                    <div id="add-photo-preview-strip" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 opacity-80">Korte herinnering / notitie</label>
+                    <textarea id="add-story" rows="2" placeholder="Wat maakte deze dag zo bijzonder?" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-amber-400"></textarea>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span id="add-song-header" class="text-[11px] font-bold text-emerald-400">🎵 NL Top 40 suggesties voor dit jaar & gevoel</span>
+                    </div>
+                    <div id="add-song-suggestions" class="space-y-1.5"></div>
+                </div>
+            </div>
+            <button onclick="saveNewMilestone()" class="shiny-btn w-full py-3.5 rounded-2xl font-bold text-sm">Opslaan op mijn Levenslijn ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL 6: CATEGORIE TOEVOEGEN -->
+    <div id="category-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xl p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="display-font text-lg font-bold">Nieuwe categorie maken</h3>
+                <button onclick="closeCategoryModal()" class="w-8 h-8 rounded-full bg-white/10 text-xs">✕</button>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold mb-1 opacity-80">Naam van categorie</label>
+                <input id="new-cat-name" type="text" placeholder="Bijv. Huisdieren, Sport, Muziek" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold mb-1.5 opacity-80">Kies een icoon</label>
+                <div id="new-cat-icons" class="grid grid-cols-6 gap-2">
+                    <button type="button" onclick="selectCatIcon('🐾')" class="cat-icon-opt p-2 rounded-xl bg-amber-400/20 border border-amber-400 text-lg">🐾</button>
+                    <button type="button" onclick="selectCatIcon('⚽')" class="cat-icon-opt p-2 rounded-xl bg-white/5 border border-white/10 text-lg">⚽</button>
+                    <button type="button" onclick="selectCatIcon('🎸')" class="cat-icon-opt p-2 rounded-xl bg-white/5 border border-white/10 text-lg">🎸</button>
+                    <button type="button" onclick="selectCatIcon('🏡')" class="cat-icon-opt p-2 rounded-xl bg-white/5 border border-white/10 text-lg">🏡</button>
+                    <button type="button" onclick="selectCatIcon('🎓')" class="cat-icon-opt p-2 rounded-xl bg-white/5 border border-white/10 text-lg">🎓</button>
+                    <button type="button" onclick="selectCatIcon('✈️')" class="cat-icon-opt p-2 rounded-xl bg-white/5 border border-white/10 text-lg">✈️</button>
+                </div>
+            </div>
+            <button onclick="saveNewCategory()" class="shiny-btn w-full py-3 rounded-2xl font-bold text-xs">Categorie toevoegen</button>
+        </div>
+    </div>
+
+    <!-- MODAL 7: BACK-UP -->
+    <div id="backup-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xl overflow-y-auto p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="display-font text-xl font-bold">Back-up & Andere mobiel</h3>
+                <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-white/10 text-xs">✕</button>
+            </div>
+            <p class="text-xs opacity-80 leading-relaxed">
+                Download een compleet <strong>back-upbestand (.json)</strong> inclusief al je foto’s en profielen om op een ander toestel te herstellen.
+            </p>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="opacity-75">Huidige opslaggrootte:</span>
+                    <span id="backup-size-label" class="font-bold text-amber-300">0 KB</span>
+                </div>
+                <button onclick="downloadBackupJson()" class="shiny-btn w-full py-3 rounded-xl font-bold text-xs">⬇️ Download back-upbestand (.json)</button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <div class="text-xs font-semibold">Herstellen vanaf back-upbestand</div>
+                <label class="cursor-pointer flex items-center justify-center w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold transition">
+                    <span>📂 Kies .json back-upbestand</span>
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJsonFile(event)">
+                </label>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold">Snelle herstelcode</span>
+                    <button onclick="generateAndCopyBackupCode()" class="text-[11px] text-amber-300 font-semibold hover:underline">Genereer & kopieer</button>
+                </div>
+                <textarea id="backup-code-box" rows="2" placeholder="Plak hier een herstelcode van je andere toestel..." class="w-full p-2 rounded-xl bg-black/30 border border-white/15 text-[11px] font-mono"></textarea>
+                <button onclick="restoreFromBackupCode()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold">Herstel vanuit code</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-300 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-amber-400/40 text-xs font-semibold text-white shadow-2xl">
+        Opgeslagen
+    </div>
+
+    <audio id="capsule-audio-player" preload="none"></audio>
+
+    <script>
+        const STORAGE_KEY = 'levenslijn_vault_v3';
+
+        const EMOTION_STYLES = {
+            uitzinnig: { label: 'Uitzinnig', icon: '🤩', badgeBg: 'rgba(245, 158, 11, 0.22)', badgeText: '#FCD34D', cardBorder: 'rgba(251, 191, 36, 0.45)', cardTint: 'linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.78))', dotColor: '#FBBF24', dotGlow: '0 0 16px rgba(251, 191, 36, 0.85)' },
+            blij: { label: 'Blij & Dankbaar', icon: '🥰', badgeBg: 'rgba(16, 185, 129, 0.22)', badgeText: '#6EE7B7', cardBorder: 'rgba(52, 211, 153, 0.4)', cardTint: 'linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(15, 23, 42, 0.78))', dotColor: '#34D399', dotGlow: '0 0 16px rgba(52, 211, 153, 0.8)' },
+            trots: { label: 'Trots', icon: '🏆', badgeBg: 'rgba(56, 189, 248, 0.22)', badgeText: '#7DD3FC', cardBorder: 'rgba(56, 189, 248, 0.4)', cardTint: 'linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.78))', dotColor: '#38BDF8', dotGlow: '0 0 16px rgba(56, 189, 248, 0.8)' },
+            ontroerd: { label: 'Ontroerd', icon: '🥹', badgeBg: 'rgba(244, 114, 182, 0.22)', badgeText: '#F9A8D4', cardBorder: 'rgba(244, 114, 182, 0.4)', cardTint: 'linear-gradient(135deg, rgba(244, 114, 182, 0.14), rgba(15, 23, 42, 0.78))', dotColor: '#F472B6', dotGlow: '0 0 16px rgba(244, 114, 182, 0.8)' },
+            spannend: { label: 'Spannend', icon: '⚡', badgeBg: 'rgba(168, 85, 247, 0.22)', badgeText: '#D8B4FE', cardBorder: 'rgba(168, 85, 247, 0.42)', cardTint: 'linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(15, 23, 42, 0.78))', dotColor: '#C084FC', dotGlow: '0 0 16px rgba(192, 132, 252, 0.8)' },
+            verdrietig: { label: 'Verdrietig', icon: '🌧️', badgeBg: 'rgba(148, 163, 184, 0.22)', badgeText: '#CBD5E1', cardBorder: 'rgba(148, 163, 184, 0.35)', cardTint: 'linear-gradient(135deg, rgba(100, 116, 139, 0.16), rgba(15, 23, 42, 0.82))', dotColor: '#94A3B8', dotGlow: '0 0 14px rgba(148, 163, 184, 0.7)' }
+        };
+
+        const DEFAULT_CATEGORIES = [
+            { id: 'familie', name: 'Familie', icon: '❤️' },
+            { id: 'reizen', name: 'Reizen', icon: '✈️' },
+            { id: 'mijlpaal', name: 'Mijlpaal', icon: '✨' },
+            { id: 'werk', name: 'Werk & Studie', icon: '🎓' }
+        ];
+
+        const MONTH_NAMES_NL = [
+            'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
+            'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'
+        ];
+
+        const YEAR_HITS_DB = {
+            1970: [{ title: "Bridge Over Troubled Water", artist: "Simon & Garfunkel", emotions: ["ontroerd", "verdrietig"] }, { title: "Venus", artist: "Shocking Blue", emotions: ["uitzinnig", "trots"] }],
+            1974: [{ title: "Waterloo", artist: "ABBA", emotions: ["uitzinnig", "blij", "trots"] }, { title: "Seasons in the Sun", artist: "Terry Jacks", emotions: ["verdrietig", "ontroerd"] }],
+            1975: [{ title: "Bohemian Rhapsody", artist: "Queen", emotions: ["uitzinnig", "spannend", "ontroerd"] }, { title: "Paloma Blanca", artist: "George Baker Selection", emotions: ["blij", "trots"] }],
+            1982: [{ title: "Africa", artist: "Toto", emotions: ["blij", "trots", "ontroerd"] }, { title: "Eye of the Tiger", artist: "Survivor", emotions: ["trots", "spannend"] }],
+            1984: [{ title: "Purple Rain", artist: "Prince", emotions: ["ontroerd", "verdrietig"] }, { title: "Wake Me Up Before You Go-Go", artist: "Wham!", emotions: ["uitzinnig", "blij"] }],
+            1994: [{ title: "Dromen Zijn Bedrog", artist: "Marco Borsato", emotions: ["ontroerd", "verdrietig"] }, { title: "Cotton Eye Joe", artist: "Rednex", emotions: ["uitzinnig", "blij"] }],
+            2000: [{ title: "It's My Life", artist: "Bon Jovi", emotions: ["trots", "uitzinnig"] }, { title: "Que Si, Que No", artist: "Jody Bernal", emotions: ["uitzinnig", "blij"] }],
+            2010: [{ title: "Waka Waka", artist: "Shakira", emotions: ["uitzinnig", "trots", "blij"] }, { title: "Just the Way You Are", artist: "Bruno Mars", emotions: ["blij", "ontroerd"] }],
+            2018: [{ title: "Zoutelande", artist: "BLØF ft. Geike Arnaert", emotions: ["ontroerd", "blij", "verdrietig"] }, { title: "One Kiss", artist: "Calvin Harris & Dua Lipa", emotions: ["uitzinnig", "blij"] }],
+            2020: [{ title: "Blinding Lights", artist: "The Weeknd", emotions: ["uitzinnig", "spannend"] }, { title: "Watermelon Sugar", artist: "Harry Styles", emotions: ["blij", "uitzinnig"] }],
+            2024: [{ title: "Europapa", artist: "Joost Klein", emotions: ["uitzinnig", "trots", "ontroerd"] }, { title: "Espresso", artist: "Sabrina Carpenter", emotions: ["blij", "uitzinnig"] }],
+            2025: [{ title: "APT.", artist: "ROSÉ & Bruno Mars", emotions: ["uitzinnig", "blij"] }, { title: "Die With A Smile", artist: "Lady Gaga & Bruno Mars", emotions: ["ontroerd", "verdrietig"] }],
+            2026: [{ title: "The Fate of Ophelia", artist: "Taylor Swift", emotions: ["ontroerd", "spannend"] }, { title: "Golden", artist: "HUNTR/X", emotions: ["uitzinnig", "trots", "blij"] }]
+        };
+
+        function getSongSuggestionsForYearAndEmotion(year, emotion) {
+            const safeYear = Math.min(2026, Math.max(1920, parseInt(year, 10) || new Date().getFullYear()));
+            const pool = YEAR_HITS_DB[safeYear] || [{ title: "What a Wonderful World", artist: "Louis Armstrong", emotions: ["blij", "ontroerd"] }, { title: "Happy", artist: "Pharrell Williams", emotions: ["uitzinnig", "blij"] }];
+            const scored = pool.map(song => ({ ...song, year: safeYear, score: song.emotions.includes(emotion) ? 10 : 1 }));
+            scored.sort((a, b) => b.score - a.score);
+            return scored.slice(0, 3);
+        }
+
+        const WORLD_EVENTS_BY_YEAR = {
+            2024: [
+                { cat: "Sport", text: "De Olympische Spelen in Parijs leveren Nederland 15 gouden medailles op." },
+                { cat: "Muziek", text: "Joost Klein ('Europapa'), Sabrina Carpenter en Taylor Swift zijn grote namen." }
+            ],
+            2026: [
+                { cat: "Sport & Cultuur", text: "Internationale sportevenementen en muziek van Taylor Swift en HUNTR/X vallen op." },
+                { cat: "Technologie", text: "Persoonlijke digitale tijdcapsules maken herinneringen tastbaar." }
+            ]
+        };
+
+        function getWorldEventsForYear(year) {
+            const y = parseInt(year, 10) || 2024;
+            if (WORLD_EVENTS_BY_YEAR[y]) return WORLD_EVENTS_BY_YEAR[y];
+            const yearSongs = YEAR_HITS_DB[y] || [];
+            const musicLine = yearSongs.length
+                ? `In de hitlijsten van ${y} klonken onder meer ${yearSongs.map(s => `${s.artist} ('${s.title}')`).join(' en ')}.`
+                : `In ${y} drukten bekende artiesten en culturele mijlpalen hun stempel op het jaar.`;
+            return [
+                { cat: `Tijdbeeld ${y}`, text: `Het jaar ${y} bracht bijzondere persoonlijke en maatschappelijke momenten in Nederland en de wereld.` },
+                { cat: `Muziek in ${y}`, text: musicLine }
+            ];
+        }
+
+        let vault = { activeProfileId: null, profiles: [] };
+        let activeZoomLevel = 'years';
+        let activeCategoryFilter = 'all';
+        let selectedOnboardingTheme = 'nachtelijk';
+        let onboardingMode = 'initial';
+        let onboardingAvatarData = 'https://placehold.co/120x120/1E293B/F8FAFC?text=IK';
+        let newlyAddedMilestoneId = null;
+        let newlyAddedTimer = null;
+        let activeCapsuleMilestoneId = null;
+        let activeCapsulePhotoIndex = 0;
+        let addFormSelectedEmotion = 'blij';
+        let addFormSelectedSongIndex = 0;
+        let addFormUploadedPhotos = [];
+        let selectedNewCatIcon = '🐾';
+
+        function getActiveProfile() {
+            return vault.profiles.find(p => p.id === vault.activeProfileId) || vault.profiles[0] || null;
+        }
+
+        function saveVaultToStorage() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(vault)); } catch (e) { showToast('⚠️ Opslag bijna vol'); }
+        }
+
+        function loadVaultFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.profiles)) vault = parsed;
+                }
+            } catch (e) {}
+        }
+
+        function compressImageFile(file, maxDim = 900, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const img = new Image();
+                    img.onload = function () {
+                        let w = img.width, h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function openOnboarding(mode = 'initial') {
+            onboardingMode = mode;
+            const modal = document.getElementById('onboarding-modal');
+            const closeBtn = document.getElementById('ob-close-btn');
+            modal.classList.remove('hidden');
+            if (mode === 'edit') {
+                const prof = getActiveProfile();
+                closeBtn.classList.remove('hidden');
+                document.getElementById('ob-name-input').value = prof ? prof.name : '';
+                document.getElementById('ob-birthdate-input').value = prof && prof.birthDate ? prof.birthDate : '';
+                onboardingAvatarData = prof && prof.avatar ? prof.avatar : 'https://placehold.co/120x120/1E293B/F8FAFC?text=IK';
+                document.getElementById('ob-avatar-preview').src = onboardingAvatarData;
+                selectOnboardingTheme(prof ? prof.theme : 'nachtelijk');
+                goToOnboardingStep(2);
+            } else {
+                closeBtn.classList.toggle('hidden', mode === 'initial');
+                document.getElementById('ob-name-input').value = '';
+                document.getElementById('ob-birthdate-input').value = '';
+                onboardingAvatarData = 'https://placehold.co/120x120/1E293B/F8FAFC?text=IK';
+                document.getElementById('ob-avatar-preview').src = onboardingAvatarData;
+                selectOnboardingTheme('nachtelijk');
+                goToOnboardingStep(mode === 'new' ? 2 : 1);
+            }
+        }
+
+        function closeOnboardingModal() { document.getElementById('onboarding-modal').classList.add('hidden'); }
+
+        function goToOnboardingStep(step) {
+            if (step === 3 && !document.getElementById('ob-name-input').value.trim()) {
+                showToast('Vul eerst je naam in ✨');
+                return;
+            }
+            [1, 2, 3].forEach(s => {
+                document.getElementById(`ob-step-${s}`).classList.toggle('hidden', s !== step);
+                const dot = document.getElementById(`ob-dot-${s}`);
+                dot.classList.toggle('w-8', s === step);
+                dot.classList.toggle('bg-amber-400', s === step);
+                dot.classList.toggle('w-4', s !== step);
+                dot.classList.toggle('bg-white/20', s !== step);
+            });
+        }
+
+        async function handleOnboardingAvatarUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            onboardingAvatarData = await compressImageFile(file, 320, 0.82);
+            document.getElementById('ob-avatar-preview').src = onboardingAvatarData;
+        }
+
+        function selectOnboardingTheme(themeKey) {
+            selectedOnboardingTheme = themeKey;
+            document.querySelectorAll('.theme-preset-card').forEach(btn => {
+                const isSelected = btn.getAttribute('data-preset') === themeKey;
+                btn.classList.toggle('border-amber-400', isSelected);
+                btn.classList.toggle('ring-2', isSelected);
+                btn.classList.toggle('ring-amber-400/50', isSelected);
+                btn.classList.toggle('border-white/15', !isSelected);
+            });
+        }
+
+        function finishOnboarding() {
+            const nameVal = document.getElementById('ob-name-input').value.trim() || 'Mijn Levenslijn';
+            const birthDateVal = document.getElementById('ob-birthdate-input').value;
+
+            if (onboardingMode === 'edit') {
+                const prof = getActiveProfile();
+                if (prof) {
+                    prof.name = nameVal;
+                    prof.avatar = onboardingAvatarData;
+                    prof.theme = selectedOnboardingTheme;
+                    prof.birthDate = birthDateVal;
+                }
+            } else {
+                const initialMilestones = [];
+                if (birthDateVal) {
+                    const birthYear = parseInt(birthDateVal.split('-')[0], 10);
+                    initialMilestones.push({
+                        id: 'birth_' + Date.now(),
+                        isBirthMilestone: true,
+                        date: birthDateVal,
+                        title: `Geboorte van ${nameVal}`,
+                        category: 'familie',
+                        emotion: 'blij',
+                        story: `Het begin van de levenslijn van ${nameVal}.`,
+                        photos: [],
+                        song: getSongSuggestionsForYearAndEmotion(birthYear, 'blij')[0]
+                    });
+                }
+                const newProfile = {
+                    id: 'prof_' + Date.now(),
+                    name: nameVal,
+                    avatar: onboardingAvatarData,
+                    theme: selectedOnboardingTheme,
+                    birthDate: birthDateVal,
+                    categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+                    milestones: initialMilestones
+                };
+                vault.profiles.push(newProfile);
+                vault.activeProfileId = newProfile.id;
+            }
+
+            activeZoomLevel = 'years';
+            activeCategoryFilter = 'all';
+            saveVaultToStorage();
+            closeOnboardingModal();
+            refreshEntireUI();
+            showToast(`Welkom, ${nameVal}! ✨`);
+        }
+
+        function openProfileSwitcherModal() {
+            const list = document.getElementById('profile-list');
+            list.innerHTML = vault.profiles.map(prof => {
+                const isActive = prof.id === vault.activeProfileId;
+                return `
+                    <div onclick="switchToProfile('${prof.id}')" class="cursor-pointer flex items-center justify-between p-3 rounded-2xl border transition ${isActive ? 'border-amber-400 bg-amber-400/15' : 'border-white/10 bg-white/5 hover:bg-white/10'}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${prof.avatar}" alt="${escapeHtml(prof.name)}" class="w-10 h-10 rounded-full object-cover border border-white/20">
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm truncate">${escapeHtml(prof.name)}</div>
+                                <div class="text-[11px] opacity-65">${prof.milestones.length} lichtpunt(en)</div>
+                            </div>
+                        </div>
+                        ${isActive ? '<span class="text-xs font-bold text-amber-300">Actief ✓</span>' : '<span class="text-xs opacity-60">Kies →</span>'}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileSwitcherModal() { document.getElementById('profile-modal').classList.add('hidden'); }
+        function switchToProfile(profileId) { vault.activeProfileId = profileId; saveVaultToStorage(); closeProfileSwitcherModal(); refreshEntireUI(); }
+        function editCurrentProfile() { closeProfileSwitcherModal(); openOnboarding('edit'); }
+        function startNewProfileFlow() { closeProfileSwitcherModal(); openOnboarding('new'); }
+
+        const ZOOM_ORDER = ['years', 'months', 'weeks'];
+        function setZoomLevel(newLevel) {
+            if (activeZoomLevel === newLevel) return;
+            activeZoomLevel = newLevel;
+            triggerTimelineMorph();
+            refreshEntireUI();
+        }
+        function stepZoom(delta) {
+            const idx = ZOOM_ORDER.indexOf(activeZoomLevel);
+            const nextIdx = Math.min(ZOOM_ORDER.length - 1, Math.max(0, idx + delta));
+            if (nextIdx !== idx) setZoomLevel(ZOOM_ORDER[nextIdx]);
+        }
+        function triggerTimelineMorph() {
+            const container = document.getElementById('timeline-container');
+            container.classList.remove('zoom-morph-active');
+            void container.offsetWidth;
+            container.classList.add('zoom-morph-active');
+        }
+
+        function renderCategoryBar() {
+            const prof = getActiveProfile();
+            if (!prof) return;
+            const bar = document.getElementById('category-filter-bar');
+            const allBtn = `<button onclick="setCategoryFilter('all')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${activeCategoryFilter === 'all' ? 'bg-amber-400 text-slate-950 border-amber-300 shadow' : 'bg-white/5 border-white/10 hover:bg-white/10'}">✨ Alles</button>`;
+            const catBtns = prof.categories.map(cat => `<button onclick="setCategoryFilter('${cat.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${activeCategoryFilter === cat.id ? 'bg-amber-400 text-slate-950 border-amber-300 shadow' : 'bg-white/5 border-white/10 hover:bg-white/10'}">${cat.icon} ${escapeHtml(cat.name)}</button>`).join('');
+            const addCatBtn = `<button onclick="openCategoryModal()" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/15 border border-dashed border-white/25 transition">+ Categorie</button>`;
+            bar.innerHTML = allBtn + catBtns + addCatBtn;
+        }
+
+        function setCategoryFilter(catId) { activeCategoryFilter = catId; renderCategoryBar(); renderTimeline(); }
+        function openCategoryModal() { document.getElementById('new-cat-name').value = ''; document.getElementById('category-modal').classList.remove('hidden'); }
+        function closeCategoryModal() { document.getElementById('category-modal').classList.add('hidden'); }
+        function selectCatIcon(icon) { selectedNewCatIcon = icon; }
+
+        function saveNewCategory() {
+            const prof = getActiveProfile();
+            const name = document.getElementById('new-cat-name').value.trim();
+            if (!prof || !name) return;
+            prof.categories.push({ id: 'cat_' + Date.now(), name, icon: selectedNewCatIcon });
+            saveVaultToStorage();
+            closeCategoryModal();
+            renderCategoryBar();
+            showToast(`Categorie '${name}' toegevoegd`);
+        }
+
+        function refreshEntireUI() {
+            const prof = getActiveProfile();
+            if (!prof) return;
+            document.getElementById('app-shell').setAttribute('data-theme', prof.theme || 'nachtelijk');
+            document.getElementById('header-avatar').src = prof.avatar || 'https://placehold.co/96x96/1E293B/F8FAFC?text=IK';
+            document.getElementById('header-profile-name').textContent = prof.name;
+            const zoomLabels = { years: 'Jarenoverzicht', months: 'Maandoverzicht', weeks: 'Weekoverzicht' };
+            const shortZoomLabels = { years: 'Jaren', months: 'Maanden', weeks: 'Weken' };
+            document.getElementById('header-subtitle').textContent = `${zoomLabels[activeZoomLevel]} • ${prof.milestones.length} moment(en)`;
+            document.getElementById('zoom-indicator-pill').textContent = shortZoomLabels[activeZoomLevel];
+            ['years', 'months', 'weeks'].forEach(lvl => {
+                const btn = document.getElementById(`zoom-btn-${lvl}`);
+                const active = activeZoomLevel === lvl;
+                btn.classList.toggle('bg-amber-400', active);
+                btn.classList.toggle('text-slate-950', active);
+                btn.classList.toggle('shadow', active);
+                btn.classList.toggle('opacity-70', !active);
+            });
+            renderCategoryBar();
+            renderTimeline();
+        }
+
+        function getFilteredSortedMilestones() {
+            const prof = getActiveProfile();
+            if (!prof) return [];
+            return prof.milestones
+                .filter(m => activeCategoryFilter === 'all' || m.category === activeCategoryFilter)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            const milestones = getFilteredSortedMilestones();
+            if (!milestones.length) {
+                container.innerHTML = `<div class="glass-card rounded-3xl p-7 text-center space-y-3 mt-6"><div class="text-2xl">✨</div><h3 class="display-font text-xl font-bold">Nog geen lichtpunten</h3><p class="text-xs opacity-75">Tik op "+ Nieuw moment" om je eerste herinnering toe te voegen.</p></div>`;
+                return;
+            }
+            if (activeZoomLevel === 'years') renderYearsZoomView(container, milestones);
+            else if (activeZoomLevel === 'months') renderMonthsZoomView(container, milestones);
+            else renderWeeksZoomView(container, milestones);
+        }
+
+        function renderYearsZoomView(container, milestones) {
+            const byYear = {};
+            milestones.forEach(m => {
+                const y = new Date(m.date).getFullYear();
+                if (!byYear[y]) byYear[y] = [];
+                byYear[y].push(m);
+            });
+            const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
+            container.innerHTML = years.map(year => {
+                const items = byYear[year];
+                const worldEvents = getWorldEventsForYear(year);
+                const itemsHtml = items.map(m => {
+                    const emo = EMOTION_STYLES[m.emotion] || EMOTION_STYLES.blij;
+                    const firstPhoto = m.photos && m.photos.length ? m.photos[0] : null;
+                    const isNew = m.id === newlyAddedMilestoneId;
+                    return `<div onclick="openCapsuleModal('${m.id}')" class="cursor-pointer rounded-2xl p-3 border transition flex items-center gap-3 ${isNew ? 'newly-added-glow' : ''}" style="background:${emo.cardTint}; border-color:${emo.cardBorder};">${firstPhoto ? `<img src="${firstPhoto}" class="w-12 h-12 rounded-xl object-cover shrink-0">` : `<div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-lg shrink-0">${emo.icon}</div>`}<div class="min-w-0 flex-1"><div class="text-[10px] opacity-70">${formatDateShortNL(m.date)} • ${emo.icon} ${emo.label}</div><div class="font-bold text-sm truncate">${escapeHtml(m.title)}</div>${m.song ? `<div class="text-[11px] text-emerald-300/85 truncate">🎵 ${escapeHtml(m.song.title)} — ${escapeHtml(m.song.artist)}</div>` : ''}</div><span class="text-xs opacity-60">›</span></div>`;
+                }).join('');
+                return `<div class="space-y-2.5"><div class="flex items-stretch gap-3"><div class="w-12 shrink-0 flex flex-col items-center"><button onclick="setZoomLevel('months')" class="w-12 h-9 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-300 font-extrabold text-xs">${year}</button><div class="w-0.5 flex-1 timeline-beam mt-1.5 rounded-full"></div></div><div class="flex-1 min-w-0 space-y-2">${itemsHtml}</div></div><div class="flex items-stretch gap-3"><div class="w-12 shrink-0 flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-sky-400 mt-3"></div><div class="w-0.5 flex-1 bg-sky-400/25 mt-1 rounded-full"></div></div><div onclick="openWorldModal(${year})" class="flex-1 min-w-0 cursor-pointer rounded-2xl p-3.5 border border-sky-400/30 bg-sky-950/35 transition"><div class="flex items-center justify-between"><span class="text-xs font-bold text-sky-300">🌍 In de wereld in ${year}</span><span class="text-[10px] text-sky-200/80">${worldEvents.length} highlights ›</span></div><p class="text-xs text-slate-200/85 mt-1.5 line-clamp-2">${escapeHtml(worldEvents[0].text)}</p></div></div></div>`;
+            }).join('');
+        }
+
+        function renderMonthsZoomView(container, milestones) {
+            const groups = [];
+            milestones.forEach(m => {
+                const d = new Date(m.date);
+                const key = `${d.getFullYear()}-${d.getMonth()}`;
+                let grp = groups.find(g => g.key === key);
+                if (!grp) { grp = { key, label: `${MONTH_NAMES_NL[d.getMonth()]} ${d.getFullYear()}`, items: [] }; groups.push(grp); }
+                grp.items.push(m);
+            });
+            container.innerHTML = groups.map(grp => `<div class="space-y-2"><div class="text-xs font-extrabold text-amber-300 px-1">${grp.label}</div>${grp.items.map(m => renderDetailedTimelineCard(m)).join('')}</div>`).join('');
+        }
+
+        function renderWeeksZoomView(container, milestones) {
+            const groups = [];
+            milestones.forEach(m => {
+                const d = new Date(m.date);
+                const wk = getISOWeekNumber(d);
+                const key = `${d.getFullYear()}-W${wk}`;
+                let grp = groups.find(g => g.key === key);
+                if (!grp) { grp = { key, label: `Week ${wk} • ${d.getFullYear()}`, items: [] }; groups.push(grp); }
+                grp.items.push(m);
+            });
+            container.innerHTML = groups.map(grp => `<div class="space-y-2"><div class="text-xs font-bold text-sky-300 px-1">${grp.label}</div>${grp.items.map(m => renderDetailedTimelineCard(m, true)).join('')}</div>`).join('');
+        }
+
+        function renderDetailedTimelineCard(m, showFullStory = false) {
+            const emo = EMOTION_STYLES[m.emotion] || EMOTION_STYLES.blij;
+            const firstPhoto = m.photos && m.photos.length ? m.photos[0] : null;
+            return `<div onclick="openCapsuleModal('${m.id}')" class="cursor-pointer glass-card rounded-2xl p-3.5 flex items-start gap-3" style="background:${emo.cardTint}; border-color:${emo.cardBorder};">${firstPhoto ? `<img src="${firstPhoto}" class="w-14 h-14 rounded-xl object-cover shrink-0">` : `<div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-xl shrink-0">${emo.icon}</div>`}<div class="min-w-0 flex-1"><div class="text-[11px] opacity-75">${formatDateFullNL(m.date)} • ${emo.icon} ${emo.label}</div><h4 class="font-bold text-base truncate">${escapeHtml(m.title)}</h4>${m.story ? `<p class="text-xs opacity-80 mt-1 ${showFullStory ? '' : 'line-clamp-2'}">${escapeHtml(m.story)}</p>` : ''}</div></div>`;
+        }
+
+        function openCapsuleModal(milestoneId) {
+            const prof = getActiveProfile();
+            const m = prof ? prof.milestones.find(item => item.id === milestoneId) : null;
+            if (!m) return;
+            activeCapsuleMilestoneId = milestoneId;
+            activeCapsulePhotoIndex = 0;
+            const emo = EMOTION_STYLES[m.emotion] || EMOTION_STYLES.blij;
+            document.getElementById('cap-emotion-badge').textContent = `${emo.icon} ${emo.label}`;
+            document.getElementById('cap-date-text').textContent = formatDateFullNL(m.date);
+            document.getElementById('cap-title-text').textContent = m.title;
+            document.getElementById('cap-story-text').textContent = m.story || 'Geen extra notitie toegevoegd.';
+            const song = m.song || { title: 'Blinding Lights', artist: 'The Weeknd' };
+            document.getElementById('cap-song-title').textContent = song.title;
+            document.getElementById('cap-song-artist').textContent = song.artist;
+            document.getElementById('cap-spotify-link').href = `https://open.spotify.com/search/${encodeURIComponent(song.title + ' ' + song.artist)}`;
+            renderCapsulePhotoStage();
+            document.getElementById('capsule-modal').classList.remove('hidden');
+            fetchAndAutoPlaySongPreview(song.title, song.artist);
+        }
+
+        function closeCapsuleModal() { stopCapsuleAudio(); document.getElementById('capsule-modal').classList.add('hidden'); }
+
+        function renderCapsulePhotoStage() {
+            const prof = getActiveProfile();
+            const m = prof ? prof.milestones.find(item => item.id === activeCapsuleMilestoneId) : null;
+            if (!m) return;
+            const photos = m.photos || [];
+            const imgEl = document.getElementById('cap-active-photo');
+            const noPhotoEl = document.getElementById('cap-no-photo-state');
+            if (!photos.length) {
+                imgEl.classList.add('hidden');
+                noPhotoEl.classList.remove('hidden');
+            } else {
+                imgEl.src = photos[activeCapsulePhotoIndex] || photos[0];
+                imgEl.classList.remove('hidden');
+                noPhotoEl.classList.add('hidden');
+            }
+        }
+
+        function cycleCapsulePhoto(delta) {
+            const prof = getActiveProfile();
+            const m = prof ? prof.milestones.find(item => item.id === activeCapsuleMilestoneId) : null;
+            if (!m || !m.photos || m.photos.length < 2) return;
+            activeCapsulePhotoIndex = (activeCapsulePhotoIndex + delta + m.photos.length) % m.photos.length;
+            renderCapsulePhotoStage();
+        }
+
+        async function handleCapsulePhotoUpload(event) {
+            const files = Array.from(event.target.files || []);
+            const prof = getActiveProfile();
+            const m = prof ? prof.milestones.find(item => item.id === activeCapsuleMilestoneId) : null;
+            if (!m || !files.length) return;
+            m.photos = m.photos || [];
+            for (const f of files) m.photos.unshift(await compressImageFile(f));
+            activeCapsulePhotoIndex = 0;
+            saveVaultToStorage();
+            renderCapsulePhotoStage();
+            renderTimeline();
+        }
+
+        function deleteCurrentCapsulePhoto() {
+            const prof = getActiveProfile();
+            const m = prof ? prof.milestones.find(item => item.id === activeCapsuleMilestoneId) : null;
+            if (!m || !m.photos || !m.photos.length) return;
+            m.photos.splice(activeCapsulePhotoIndex, 1);
+            activeCapsulePhotoIndex = 0;
+            saveVaultToStorage();
+            renderCapsulePhotoStage();
+            renderTimeline();
+        }
+
+        function deleteCurrentMilestone() {
+            const prof = getActiveProfile();
+            if (!prof || !activeCapsuleMilestoneId) return;
+            prof.milestones = prof.milestones.filter(m => m.id !== activeCapsuleMilestoneId);
+            saveVaultToStorage();
+            closeCapsuleModal();
+            refreshEntireUI();
+        }
+
+        async function fetchAndAutoPlaySongPreview(title, artist) {
+            const audio = document.getElementById('capsule-audio-player');
+            const statusEl = document.getElementById('cap-song-status');
+            stopCapsuleAudio();
+            statusEl.textContent = '30-sec preview laden...';
+            try {
+                const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(title + ' ' + artist)}&entity=song&limit=1`);
+                const data = await res.json();
+                if (data.results && data.results[0] && data.results[0].previewUrl) {
+                    audio.src = data.results[0].previewUrl;
+                    statusEl.textContent = 'Tik op ▶ voor 30-sec preview';
+                } else {
+                    statusEl.textContent = 'Open in Spotify om te beluisteren';
+                }
+            } catch (e) {
+                statusEl.textContent = 'Open in Spotify om te beluisteren';
+            }
+        }
+
+        function toggleCapsuleAudio() {
+            const audio = document.getElementById('capsule-audio-player');
+            const playBtn = document.getElementById('cap-audio-play-btn');
+            if (!audio.src) return;
+            if (audio.paused) { audio.play().catch(() => {}); playBtn.textContent = '⏸'; }
+            else { audio.pause(); playBtn.textContent = '▶'; }
+        }
+
+        function stopCapsuleAudio() {
+            const audio = document.getElementById('capsule-audio-player');
+            audio.pause();
+            audio.removeAttribute('src');
+            document.getElementById('cap-audio-play-btn').textContent = '▶';
+        }
+
+        function toggleSongEditor() { document.getElementById('cap-song-editor').classList.toggle('hidden'); }
+
+        async function searchAndSetCustomSong() {
+            const rawInput = document.getElementById('cap-song-search-input').value.trim();
+            const prof = getActiveProfile();
+            const m = prof ? prof.milestones.find(item => item.id === activeCapsuleMilestoneId) : null;
+            if (!m || !rawInput) return;
+            m.song = { title: rawInput, artist: 'Eigen keuze', year: new Date(m.date).getFullYear() };
+            saveVaultToStorage();
+            document.getElementById('cap-song-title').textContent = m.song.title;
+            document.getElementById('cap-song-artist').textContent = m.song.artist;
+            document.getElementById('cap-song-editor').classList.add('hidden');
+            renderTimeline();
+        }
+
+        function openWorldModal(year) {
+            const events = getWorldEventsForYear(year);
+            document.getElementById('world-modal-title').textContent = `In de wereld in ${year}`;
+            document.getElementById('world-modal-events').innerHTML = events.map(ev => `<div class="p-3.5 rounded-2xl bg-sky-950/50 border border-sky-400/25"><span class="text-[10px] font-bold text-sky-300 uppercase">${escapeHtml(ev.cat)}</span><p class="text-xs mt-1">${escapeHtml(ev.text)}</p></div>`).join('');
+            document.getElementById('world-modal').classList.remove('hidden');
+        }
+        function closeWorldModal() { document.getElementById('world-modal').classList.add('hidden'); }
+
+        function openAddModal() {
+            const prof = getActiveProfile();
+            if (!prof) return;
+            document.getElementById('add-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('add-title').value = '';
+            document.getElementById('add-story').value = '';
+            addFormUploadedPhotos = [];
+            addFormSelectedEmotion = 'blij';
+            addFormSelectedSongIndex = 0;
+            document.getElementById('add-photo-count').textContent = "0 foto's gekozen";
+            document.getElementById('add-photo-preview-strip').innerHTML = '';
+            document.getElementById('add-category').innerHTML = prof.categories.map(c => `<option value="${c.id}">${c.icon} ${escapeHtml(c.name)}</option>`).join('');
+            renderAddEmotionGrid();
+            updateSongSuggestionsForForm();
+            document.getElementById('add-modal').classList.remove('hidden');
+        }
+        function closeAddModal() { document.getElementById('add-modal').classList.add('hidden'); }
+
+        function renderAddEmotionGrid() {
+            document.getElementById('add-emotion-grid').innerHTML = Object.entries(EMOTION_STYLES).map(([key, emo]) => `<button type="button" onclick="selectAddEmotion('${key}')" class="p-2 rounded-xl border text-left transition ${addFormSelectedEmotion === key ? 'border-amber-400 bg-amber-400/20' : 'border-white/10 bg-white/5'}"><div class="text-base">${emo.icon}</div><div class="text-[11px] font-semibold truncate">${emo.label}</div></button>`).join('');
+        }
+
+        function selectAddEmotion(key) { addFormSelectedEmotion = key; addFormSelectedSongIndex = 0; renderAddEmotionGrid(); updateSongSuggestionsForForm(); }
+
+        function updateSongSuggestionsForForm() {
+            const dateVal = document.getElementById('add-date').value;
+            const year = dateVal ? parseInt(dateVal.split('-')[0], 10) : new Date().getFullYear();
+            const suggestions = getSongSuggestionsForYearAndEmotion(year, addFormSelectedEmotion);
+            document.getElementById('add-song-suggestions').innerHTML = suggestions.map((s, idx) => `<button type="button" onclick="addFormSelectedSongIndex=${idx};updateSongSuggestionsForForm();" class="w-full text-left px-3 py-2 rounded-xl border flex items-center justify-between ${idx === addFormSelectedSongIndex ? 'border-emerald-400 bg-emerald-500/20' : 'border-white/10 bg-black/20'}"><div><div class="text-xs font-bold">${escapeHtml(s.title)}</div><div class="text-[10px] opacity-75">${escapeHtml(s.artist)} (${s.year})</div></div><span>${idx === addFormSelectedSongIndex ? '✓' : 'Kies'}</span></button>`).join('');
+        }
+
+        async function handleNewMilestonePhotos(event) {
+            const files = Array.from(event.target.files || []);
+            for (const f of files) addFormUploadedPhotos.unshift(await compressImageFile(f));
+            document.getElementById('add-photo-count').textContent = `${addFormUploadedPhotos.length} foto('s) gekozen`;
+            document.getElementById('add-photo-preview-strip').innerHTML = addFormUploadedPhotos.map(src => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover">`).join('');
+        }
+
+        function saveNewMilestone() {
+            const prof = getActiveProfile();
+            const dateVal = document.getElementById('add-date').value;
+            const titleVal = document.getElementById('add-title').value.trim();
+            if (!prof || !dateVal || !titleVal) { showToast('Vul minimaal datum en titel in ✨'); return; }
+            const year = parseInt(dateVal.split('-')[0], 10);
+            const suggestions = getSongSuggestionsForYearAndEmotion(year, addFormSelectedEmotion);
+            const newId = 'ms_' + Date.now();
+            prof.milestones.push({
+                id: newId,
+                date: dateVal,
+                title: titleVal,
+                category: document.getElementById('add-category').value,
+                emotion: addFormSelectedEmotion,
+                story: document.getElementById('add-story').value.trim(),
+                photos: addFormUploadedPhotos,
+                song: suggestions[addFormSelectedSongIndex] || suggestions[0]
+            });
+            newlyAddedMilestoneId = newId;
+            if (newlyAddedTimer) clearTimeout(newlyAddedTimer);
+            newlyAddedTimer = setTimeout(() => { newlyAddedMilestoneId = null; renderTimeline(); }, 3100);
+            saveVaultToStorage();
+            closeAddModal();
+            refreshEntireUI();
+            showToast('Nieuw lichtpunt toegevoegd ✨');
+        }
+
+        function openBackupModal() {
+            const kb = Math.max(1, Math.round(new Blob([JSON.stringify(vault)]).size / 1024));
+            document.getElementById('backup-size-label').textContent = `${kb} KB`;
+            document.getElementById('backup-modal').classList.remove('hidden');
+        }
+        function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
+
+        function downloadBackupJson() {
+            const blob = new Blob([JSON.stringify(vault, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `levenslijn-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importBackupJsonFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const parsed = JSON.parse(ev.target.result);
+                if (parsed && Array.isArray(parsed.profiles)) { vault = parsed; saveVaultToStorage(); closeBackupModal(); refreshEntireUI(); showToast('Back-up hersteld ✨'); }
+            };
+            reader.readAsText(file);
+        }
+
+        function generateAndCopyBackupCode() {
+            const box = document.getElementById('backup-code-box');
+            box.value = btoa(unescape(encodeURIComponent(JSON.stringify(vault))));
+            box.select();
+            document.execCommand('copy');
+            showToast('Herstelcode gekopieerd 📋');
+        }
+
+        function restoreFromBackupCode() {
+            const code = document.getElementById('backup-code-box').value.trim();
+            if (!code) return;
+            const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
+            if (parsed && Array.isArray(parsed.profiles)) { vault = parsed; saveVaultToStorage(); closeBackupModal(); refreshEntireUI(); showToast('Hersteld ✨'); }
+        }
+
+        function formatDateFullNL(dateStr) {
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            return `${d.getDate()} ${MONTH_NAMES_NL[d.getMonth()].toLowerCase()} ${d.getFullYear()}`;
+        }
+        function formatDateShortNL(dateStr) {
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            return `${d.getDate()} ${MONTH_NAMES_NL[d.getMonth()].slice(0, 3).toLowerCase()}`;
+        }
+        function getISOWeekNumber(date) {
+            const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        }
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        function hideSplashScreen() {
+            const splash = document.getElementById('app-splashscreen');
+            if (splash) setTimeout(() => splash.classList.add('splash-hidden'), 1150);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2600);
+        }
+
+        window.onload = function () {
+            loadVaultFromStorage();
+            if (!vault.profiles.length) openOnboarding('initial');
+            else { activeZoomLevel = 'years'; refreshEntireUI(); }
+            hideSplashScreen();
+        };
+    </script>
+</body>
+</html>
